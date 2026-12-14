@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FORMA — Фітнес-клуб сучасного формату</title>
+  <style>
+    :root {
+      --bg: #f8f7f4;
+      --surface: #ffffff;
+      --surface-alt: #f0eee9;
+      --text: #1c1d1f;
+      --text-muted: #5c6066;
+      --accent: #2c4a3e;
+      --accent-hover: #1f362d;
+      --accent-soft: #e3ebe7;
+      --border: #e2e0d8;
+      --radius: 14px;
+      --shadow: 0 10px 30px rgba(28, 29, 31, 0.06);
+      --container: 1140px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header & Navigation */
+    .header {
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-wrapper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 76px;
+      gap: 16px;
+    }
+
+    .logo {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo span {
+      font-weight: 400;
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+      padding: 6px 0;
+      position: relative;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--accent);
+    }
+
+    .nav-links a.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .nav-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .burger {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    /* Sections */
+    main {
+      flex: 1;
+    }
+
+    .section {
+      padding: 80px 0;
+      scroll-margin-top: 76px;
+    }
+
+    .section-alt {
+      background-color: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 4vw, 3.2rem);
+      line-height: 1.15;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+
+    h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      line-height: 1.25;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 14px;
+    }
+
+    h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .lead {
+      font-size: 1.08rem;
+      color: var(--text-muted);
+      max-width: 640px;
+      margin-bottom: 28px;
+    }
+
+    /* Buttons */
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 26px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--surface);
+    }
+
+    /* Hero Layout */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 36px;
+      box-shadow: var(--shadow);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 24px;
+    }
+
+    .stat-item {
+      background: var(--bg);
+      padding: 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    .stat-number {
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    /* Grids & Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      margin-top: 36px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+      margin-top: 32px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: #c7c4b8;
+    }
+
+    .card.featured {
+      border: 2px solid var(--accent);
+      position: relative;
+    }
+
+    .badge {
+      position: absolute;
+      top: -12px;
+      right: 20px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    .feature-list {
+      margin: 14px 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .feature-list li {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .feature-list li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .price {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text);
+      margin: 10px 0;
+    }
+
+    .price span {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+
+    /* Schedule Table */
+    .schedule-box {
+      margin-top: 48px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-top: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th, td {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.93rem;
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* Forms */
+    .form-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: var(--bg);
+      color: var(--text);
+      transition: border-color 0.2s ease;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    .form-feedback {
+      margin-top: 14px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.9rem;
+      font-weight: 500;
+      display: none;
+    }
+
+    /* Footer */
+    .footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 36px 0 28px;
+      margin-top: auto;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    .footer-bottom {
+      padding-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .copyright {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .grid-3,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        background: var(--surface);
+        flex-direction: column;
+        padding: 20px 24px;
+        border-bottom: 1px solid var(--border);
+        gap: 16px;
+        align-items: flex-start;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .burger {
+        display: inline-block;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container nav-wrapper">
+      <a href="#home" class="logo">FORMA <span>Fitness</span></a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="active" data-ua="Головна" data-en="Home">Головна</a>
+        <a href="#services" data-ua="Послуги" data-en="Services">Послуги</a>
+        <a href="#memberships" data-ua="Абонементи" data-en="Memberships">Абонементи</a>
+        <a href="#contacts" data-ua="Контакти" data-en="Contacts">Контакти</a>
+      </nav>
+      <div class="nav-controls">
+        <div class="lang-switch" role="group" aria-label="Language switch">
+          <button type="button" class="lang-btn active" data-lang="ua">UA</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+        </div>
+        <button type="button" class="burger" id="burgerBtn" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HOME / HERO -->
+    <section id="home" class="section">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow" data-ua="Простір свідомого руху" data-en="Space for Mindful Movement">Простір свідомого руху</span>
+          <h1 data-ua="Фітнес-клуб FORMA — сила, баланс та комфортний ритм" data-en="FORMA Fitness Club — Strength, Balance & Comfortable Rhythm">
+            Фітнес-клуб FORMA — сила, баланс та комфортний ритм
+          </h1>
+          <p class="lead" data-ua="Сучасний тренажерний зал, професійний супровід тренерів та різноманітні групові програми у світлому мінімалістичному просторі в центрі міста." data-en="A modern gym, professional coaching, and diverse group programs in a bright minimalist space in the city center.">
+            Сучасний тренажерний зал, професійний супровід тренерів та різноманітні групові програми у світлому мінімалістичному просторі в центрі міста.
+          </p>
+          <div class="btn-group">
+            <a href="#memberships" class="btn btn-primary" data-ua="Обрати абонемент" data-en="Choose Membership">Обрати абонемент</a>
+            <a href="#services" class="btn btn-outline" data-ua="Переглянути послуги" data-en="Explore Services">Переглянути послуги</a>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <h3 data-ua="Чому обирають FORMA" data-en="Why Choose FORMA">Чому обирають FORMA</h3>
+          <p style="color:var(--text-muted);" data-ua="Ми поєднали ергономічне обладнання преміум-класу та атмосферу без перевантаження." data-en="We combined ergonomic equipment with a calm, uncrowded training atmosphere.">
+            Ми поєднали ергономічне обладнання преміум-класу та атмосферу без перевантаження.
+          </p>
+          <div class="stats-grid">
+            <div class="stat-item">
+              <div class="stat-number">1 200 м²</div>
+              <div class="stat-label" data-ua="Площа клубу" data-en="Club Area">Площа клубу</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">18+</div>
+              <div class="stat-label" data-ua="Сертифікованих тренерів" data-en="Certified Trainers">Сертифікованих тренерів</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">45+</div>
+              <div class="stat-label" data-ua="Групових занять щотижня" data-en="Weekly Group Classes">Групових занять щотижня</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-number">07:00–22:00</div>
+              <div class="stat-label" data-ua="Щоденний графік" data-en="Daily Opening Hours">Щоденний графік</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES & SCHEDULE -->
+    <section id="services" class="section section-alt">
+      <div class="container">
+        <span class="eyebrow" data-ua="Напрями клубу" data-en="Club Directions">Напрями клубу</span>
+        <h2 data-ua="Послуги фітнес-клубу FORMA" data-en="FORMA Fitness Club Services">Послуги фітнес-клубу FORMA</h2>
+        <p class="lead" data-ua="Обирайте комфортний формат занять: від самостійних силових тренувань до персонального ведення та динамічних групових програм." data-en="Choose your ideal workout format: from independent strength training to personal coaching and dynamic group classes.">
+          Обирайте комфортний формат занять: від самостійних силових тренувань до персонального ведення та динамічних групових програм.
+        </p>
+
+        <div class="grid-3">
+          <article class="card">
+            <div>
+              <h3 data-ua="Тренажерний зал" data-en="Gym & Cardio Zone">Тренажерний зал</h3>
+              <p data-ua="Простора зона для силових і кардіо-тренувань із сучасними системами вентиляції та панорамними вікнами." data-en="Spacious strength and cardio area with modern ventilation and panoramic windows.">
+                Простора зона для силових і кардіо-тренувань із сучасними системами вентиляції та панорамними вікнами.
+              </p>
+              <ul class="feature-list">
+                <li data-ua="Силові тренажери Technogym та вільні ваги" data-en="Technogym strength machines & free weights">Силові тренажери Technogym та вільні ваги</li>
+                <li data-ua="Бігові доріжки, орбітреки, велотренажери" data-en="Treadmills, ellipticals, stationary bikes">Бігові доріжки, орбітреки, велотренажери</li>
+                <li data-ua="Зона функціонального тренінгу та розтяжки" data-en="Functional & stretching zone">Зона функціонального тренінгу та розтяжки</li>
+              </ul>
+            </div>
+            <a href="#memberships" class="btn btn-outline" data-ua="Дивитись абонементи" data-en="View Memberships">Дивитись абонементи</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <h3 data-ua="Персональні тренування" data-en="Personal Training">Персональні тренування</h3>
+              <p data-ua="Робота один на один із сертифікованим тренером з контролем техніки та рекомендаціями з харчування." data-en="One-on-one sessions with a certified trainer including technique and nutrition guidance.">
+                Робота один на один із сертифікованим тренером з контролем техніки та рекомендаціями з харчування.
+              </p>
+              <ul class="feature-list">
+                <li data-ua="Стартове фітнес-тестування складу тіла" data-en="Initial body composition assessment">Стартове фітнес-тестування складу тіла</li>
+                <li data-ua="Індивідуальний план навантажень під вашу мету" data-en="Customized workout plan for your goal">Індивідуальний план навантажень під вашу мету</li>
+                <li data-ua="Разове — 750 грн / Блок 10 — 6 800 грн" data-en="Single — 750 UAH / 10-pack — 6,800 UAH">Разове — 750 грн / Блок 10 — 6 800 грн</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-outline select-plan-btn" data-plan="pt" data-ua="Записатись до тренера" data-en="Book a Trainer">Записатись до тренера</button>
+          </article>
+
+          <article class="card">
+            <div>
+              <h3 data-ua="Групові заняття" data-en="Group Classes">Групові заняття</h3>
+              <p data-ua="Тренування в міні-групах до 12 осіб під керівництвом інструктора для мотивації та стабільного прогресу." data-en="Instructor-led small group workouts (up to 12 people) for motivation and steady progress.">
+                Тренування в міні-групах до 12 осіб під керівництвом інструктора для мотивації та стабільного прогресу.
+              </p>
+              <ul class="feature-list">
+                <li data-ua="Pilates Mat & Stretching" data-en="Pilates Mat & Stretching">Pilates Mat & Stretching</li>
+                <li data-ua="Functional & Core, TRX Suspension" data-en="Functional & Core, TRX Suspension">Functional & Core, TRX Suspension</li>
+                <li data-ua="Hatha Yoga & Healthy Back" data-en="Hatha Yoga & Healthy Back">Hatha Yoga & Healthy Back</li>
+              </ul>
+            </div>
+            <a href="#memberships" class="btn btn-outline" data-ua="Обрати абонемент" data-en="Choose Plan">Обрати абонемент</a>
+          </article>
+        </div>
+
+        <div class="schedule-box">
+          <h3 data-ua="Розклад групових занять (входять у кожен абонемент)" data-en="Group Class Schedule (Included in Every Membership)">
+            Розклад групових занять (входять у кожен абонемент)
+          </h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-ua="Час" data-en="Time">Час</th>
+                  <th data-ua="Понеділок / Середа / П'ятниця" data-en="Monday / Wednesday / Friday">Понеділок / Середа / П'ятниця</th>
+                  <th data-ua="Вівторок / Четвер" data-en="Tuesday / Thursday">Вівторок / Четвер</th>
+                  <th data-ua="Субота" data-en="Saturday">Субота</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>09:00</td>
+                  <td>Pilates & Mobility</td>
+                  <td>Hatha Yoga</td>
+                  <td>Stretching Full Body</td>
+                </tr>
+                <tr>
+                  <td>12:00</td>
+                  <td>Healthy Back</td>
+                  <td>Core & Balance</td>
+                  <td>TRX Functional</td>
+                </tr>
+                <tr>
+                  <td>18:00</td>
+                  <td>Functional Training</td>
+                  <td>TRX Suspension</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>19:30</td>
+                  <td>Stretching & Relax</td>
+                  <td>Pilates Mat</td>
+                  <td>—</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MEMBERSHIPS -->
+    <section id="memberships" class="section">
+      <div class="container">
+        <span class="eyebrow" data-ua="Клубні картки" data-en="Club Cards">Клубні картки</span>
+        <h2 data-ua="Абонементи фітнес-клубу" data-en="Fitness Club Memberships">Абонементи фітнес-клубу</h2>
+        <p class="lead" data-ua="Прозорі умови без прихованих платежів. Усі абонементи включають безлімітний доступ до тренажерного залу та групових занять." data-en="Transparent terms with no hidden fees. All memberships include unlimited access to the gym and group classes.">
+          Прозорі умови без прихованих платежів. Усі абонементи включають безлімітний доступ до тренажерного залу та групових занять.
+        </p>
+
+        <div class="grid-3">
+          <!-- 1 Month -->
+          <article class="card">
+            <div>
+              <h3 data-ua="Старт — 1 місяць" data-en="Start — 1 Month">Старт — 1 місяць</h3>
+              <p data-ua="Оптимальний формат для знайомства з клубом та тестування всіх зон." data-en="Ideal format to explore the club and try out all training zones.">
+                Оптимальний формат для знайомства з клубом та тестування всіх зон.
+              </p>
+              <div class="price">1 600 ₴ <span data-ua="/ 1 місяць" data-en="/ 1 month">/ 1 місяць</span></div>
+              <ul class="feature-list">
+                <li data-ua="Безлімітний тренажерний зал (07:00–22:00)" data-en="Unlimited gym access (07:00–22:00)">Безлімітний тренажерний зал (07:00–22:00)</li>
+                <li data-ua="Усі групові заняття за розкладом" data-en="All scheduled group classes">Усі групові заняття за розкладом</li>
+                <li data-ua="1 вступний інструктаж з тренером" data-en="1 introductory trainer briefing">1 вступний інструктаж з тренером</li>
+                <li data-ua="Користування роздягальнею та сауною" data-en="Locker room & sauna access">Користування роздягальнею та сауною</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-outline select-plan-btn" data-plan="1m" data-ua="Оформити на 1 місяць" data-en="Select 1 Month">Оформити на 1 місяць</button>
+          </article>
+
+          <!-- 6 Months -->
+          <article class="card featured">
+            <span class="badge" data-ua="Популярний вибір" data-en="Most Popular">Популярний вибір</span>
+            <div>
+              <h3 data-ua="Баланс — 6 місяців" data-en="Balance — 6 Months">Баланс — 6 місяців</h3>
+              <p data-ua="Для стабільного прогресу, формування звички та економії 20% від місячної вартості." data-en="For steady progress, habit building, and saving 20% compared to monthly billing.">
+                Для стабільного прогресу, формування звички та економії 20% від місячної вартості.
+              </p>
+              <div class="price">7 800 ₴ <span data-ua="/ 6 міс (1 300 ₴/міс)" data-en="/ 6 mo (1,300 UAH/mo)">/ 6 міс (1 300 ₴/міс)</span></div>
+              <ul class="feature-list">
+                <li data-ua="Безлімітний тренажерний зал та групові заняття" data-en="Unlimited gym & group classes">Безлімітний тренажерний зал та групові заняття</li>
+                <li data-ua="2 персональні тренування у подарунок" data-en="2 complimentary personal sessions">2 персональні тренування у подарунок</li>
+                <li data-ua="Заморозка абонемента до 21 дня" data-en="Membership freeze up to 21 days">Заморозка абонемента до 21 дня</li>
+                <li data-ua="2 гостьові візити для друзів" data-en="2 guest passes for friends">2 гостьові візити для друзів</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-primary select-plan-btn" data-plan="6m" data-ua="Оформити на 6 місяців" data-en="Select 6 Months">Оформити на 6 місяців</button>
+          </article>
+
+          <!-- 12 Months -->
+          <article class="card">
+            <div>
+              <h3 data-ua="Річний — 12 місяців" data-en="Annual — 12 Months">Річний — 12 місяців</h3>
+              <p data-ua="Максимальна вигода та розширений пакет привілеїв для регулярних тренувань." data-en="Maximum value and extended privileges for year-round regular training.">
+                Максимальна вигода та розширений пакет привілеїв для регулярних тренувань.
+              </p>
+              <div class="price">13 200 ₴ <span data-ua="/ 12 міс (1 100 ₴/міс)" data-en="/ 12 mo (1,100 UAH/mo)">/ 12 міс (1 100 ₴/міс)</span></div>
+              <ul class="feature-list">
+                <li data-ua="Повний доступ до всіх зон клубу 365 днів" data-en="Full access to all club zones 365 days">Повний доступ до всіх зон клубу 365 днів</li>
+                <li data-ua="4 персональні тренування + фітнес-тест" data-en="4 personal sessions + fitness test">4 персональні тренування + фітнес-тест</li>
+                <li data-ua="Заморозка абонемента до 45 днів" data-en="Membership freeze up to 45 days">Заморозка абонемента до 45 днів</li>
+                <li data-ua="5 гостьових візитів та комплект рушників" data-en="5 guest passes & towel service">5 гостьових візитів та комплект рушників</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-outline select-plan-btn" data-plan="12m" data-ua="Оформити на 12 місяців" data-en="Select 12 Months">Оформити на 12 місяців</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTS -->
+    <section id="contacts" class="section section-alt">
+      <div class="container">
+        <span class="eyebrow" data-ua="Зв'язок з клубом" data-en="Get in Touch">Зв'язок з клубом</span>
+        <h2 data-ua="Контакти та бронювання" data-en="Contacts & Booking">Контакти та бронювання</h2>
+        <p class="lead" data-ua="Залиште заявку на абонемент або пробне тренування — ми підберемо зручний час для вашого першого візиту." data-en="Leave a request for a membership or trial session — we will arrange a convenient time for your first visit.">
+          Залиште заявку на абонемент або пробне тренування — ми підберемо зручний час для вашого першого візиту.
+        </p>
+
+        <div class="grid-2">
+          <div class="card">
+            <div>
+              <h3 data-ua="Наш клуб у Києві" data-en="Our Club in Kyiv">Наш клуб у Києві</h3>
+              <p data-ua="3 хвилини пішки від станції метро «Олімпійська». Є власна парковка для відвідувачів клубу." data-en="3-minute walk from Olimpiiska metro station. Dedicated parking is available for club visitors.">
+                3 хвилини пішки від станції метро «Олімпійська». Є власна парковка для відвідувачів клубу.
+              </p>
+
+              <ul class="feature-list">
+                <li>
+                  <strong data-ua="Адреса:" data-en="Address:">Адреса:</strong>
+                  <span data-ua="м. Київ, вул. Велика Васильківська, 45" data-en="Kyiv, 45 Velyka Vasylkivska St.">м. Київ, вул. Велика Васильківська, 45</span>
+                </li>
+                <li>
+                  <strong data-ua="Телефон:" data-en="Phone:">Телефон:</strong> +38 (067) 450-12-89
+                </li>
+                <li>
+                  <strong>Email:</strong> info@forma-fitness.ua
+                </li>
+                <li>
+                  <strong data-ua="Графік роботи:" data-en="Working Hours:">Графік роботи:</strong>
+                  <span data-ua="Пн–Нд: 07:00 – 22:00" data-en="Mon–Sun: 07:00 – 22:00">Пн–Нд: 07:00 – 22:00</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 data-ua="Онлайн-заявка" data-en="Online Request">Онлайн-заявка</h3>
+            <form id="bookingForm">
+              <div class="form-group">
+                <label for="userName" data-ua="Ваше ім'я" data-en="Your Name">Ваше ім'я</label>
+                <input
+                  type="text"
+                  id="userName"
+                  required
+                  data-placeholder-ua="Введіть ім'я"
+                  data-placeholder-en="Enter your name"
+                  placeholder="Введіть ім'я"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="userPhone" data-ua="Номер телефону" data-en="Phone Number">Номер телефону</label>
+                <input
+                  type="tel"
+                  id="userPhone"
+                  required
+                  placeholder="+38 (0__) ___-__-__"
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="planSelect" data-ua="Оберіть абонемент або послугу" data-en="Choose Membership or Service">Оберіть абонемент або послугу</label>
+                <select id="planSelect">
+                  <option value="trial" data-ua="Пробне тренування (безкоштовно)" data-en="Trial Session (Free)">Пробне тренування (безкоштовно)</option>
+                  <option value="1m" data-ua="Абонемент на 1 місяць — 1 600 ₴" data-en="1-Month Membership — 1,600 UAH">Абонемент на 1 місяць — 1 600 ₴</option>
+                  <option value="6m" data-ua="Абонемент на 6 місяців — 7 800 ₴" data-en="6-Month Membership — 7,800 UAH">Абонемент на 6 місяців — 7 800 ₴</option>
+                  <option value="12m" data-ua="Абонемент на 12 місяців — 13 200 ₴" data-en="12-Month Membership — 13,200 UAH">Абонемент на 12 місяців — 13 200 ₴</option>
+                  <option value="pt" data-ua="Персональне тренування" data-en="Personal Training">Персональне тренування</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn btn-primary" style="width:100%;" data-ua="Надіслати заявку" data-en="Submit Request">
+                Надіслати заявку
+              </button>
+              <div class="form-feedback" id="formFeedback"></div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="#home" class="logo">FORMA <span>Fitness</span></a>
+        <div class="footer-links">
+          <a href="#home" data-ua="Головна" data-en="Home">Головна</a>
+          <a href="#services" data-ua="Послуги" data-en="Services">Послуги</a>
+          <a href="#memberships" data-ua="Абонементи" data-en="Memberships">Абонементи</a>
+          <a href="#contacts" data-ua="Контакти" data-en="Contacts">Контакти</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div class="copyright">© Колесник Катерина, 2026, k.kolesnyk@knute.edu.ua</div>
+        <div data-ua="Київ, вул. Велика Васильківська, 45" data-en="Kyiv, 45 Velyka Vasylkivska St.">Київ, вул. Велика Васильківська, 45</div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const langButtons = document.querySelectorAll(".lang-btn");
+      const burgerBtn = document.getElementById("burgerBtn");
+      const navLinks = document.getElementById("navLinks");
+      const navAnchors = navLinks.querySelectorAll("a");
+      const planSelect = document.getElementById("planSelect");
+      const selectPlanButtons = document.querySelectorAll(".select-plan-btn");
+
+      // Mobile menu toggle
+      burgerBtn.addEventListener("click", () => {
+        navLinks.classList.toggle("open");
+      });
+
+      navAnchors.forEach((link) => {
+        link.addEventListener("click", () => {
+          navLinks.classList.remove("open");
+        });
+      });
+
+      // Highlight active navigation link on scroll
+      const sections = document.querySelectorAll("main section[id]");
+      window.addEventListener("scroll", () => {
+        const scrollPos = window.scrollY + 140;
+        sections.forEach((sec) => {
+          if (scrollPos >= sec.offsetTop && scrollPos < sec.offsetTop + sec.offsetHeight) {
+            navAnchors.forEach((a) => {
+              a.classList.toggle("active", a.getAttribute("href") === `#${sec.id}`);
+            });
+          }
+        });
+      });
+
+      // Language switcher (UA / EN)
+      function applyLanguage(lang) {
+        document.documentElement.lang = lang === "en" ? "en" : "uk";
+        localStorage.setItem("forma_lang", lang);
+
+        langButtons.forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.lang === lang);
+        });
+
+        document.querySelectorAll("[data-ua][data-en]").forEach((el) => {
+          el.textContent = lang === "en" ? el.dataset.en : el.dataset.ua;
+        });
+
+        document.querySelectorAll("[data-placeholder-ua][data-placeholder-en]").forEach((el) => {
+          el.placeholder = lang === "en" ? el.dataset.placeholderEn : el.dataset.placeholderUa;
+        });
+      }
+
+      const savedLang = localStorage.getItem("forma_lang") || "ua";
+      applyLanguage(savedLang);
+
+      langButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          applyLanguage(btn.dataset.lang);
+        });
+      });
+
+      // Select plan button -> scroll to form & preselect option
+      selectPlanButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (planSelect && btn.dataset.plan) {
+            planSelect.value = btn.dataset.plan;
+          }
+          document.getElementById("contacts").scrollIntoView({ behavior: "smooth" });
+        });
+      });
+
+      // Form submission feedback
+      const bookingForm = document.getElementById("bookingForm");
+      const formFeedback = document.getElementById("formFeedback");
+
+      bookingForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const lang = localStorage.getItem("forma_lang") || "ua";
+        formFeedback.textContent =
+          lang === "en"
+            ? "Thank you! Your request has been received. Our administrator will contact you within 15 minutes."
+            : "Дякуємо! Вашу заявку прийнято. Адміністратор клубу зв'яжеться з вами протягом 15 хвилин.";
+        formFeedback.style.display = "block";
+        bookingForm.reset();
+      });
+    });
+  </script>
+</body>
+</html>
